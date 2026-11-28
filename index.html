@@ -6,17 +6,13 @@
 <meta name="theme-color" content="#0668a8">
 <title>SMS MESSAGE</title>
 <style>
-:root{
-  --ocean:#0668a8; --ocean2:#0a84cc; --ocean-dark:#043f66;
-  --ink:#0e2130; --muted:#5d7688; --line:#dbe7f0; --bg:#f4f9fd;
-}
+:root{--ocean:#0668a8;--ocean2:#0a84cc;--ocean-dark:#043f66;--ink:#0e2130;--muted:#5d7688;--line:#dbe7f0;--bg:#f4f9fd}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
 
-/* LOCK */
 #lock{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#0a84cc 0%,#0668a8 45%,#043f66 100%);display:flex;align-items:center;justify-content:center;padding:20px}
 .lock-card{width:100%;max-width:360px;background:#fff;border-radius:22px;padding:28px 22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.32);text-align:center;animation:pop .4s cubic-bezier(.2,1.3,.5,1)}
 @keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
@@ -30,7 +26,6 @@ button{font-family:inherit}
 .lock-card button:disabled{opacity:.6;cursor:not-allowed}
 .lock-err{min-height:18px;margin-top:10px;font-size:12.5px;font-weight:700;color:#d92d20}
 
-/* APP */
 #app{max-width:480px;margin:0 auto;height:100vh;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden;box-shadow:0 0 50px rgba(6,104,168,.12)}
 @supports (height:100dvh){#app{height:100dvh}}
 .view{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -42,14 +37,12 @@ button{font-family:inherit}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:0;flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;cursor:pointer;transition:.16s}
 .icon-btn:active{background:rgba(255,255,255,.3)}
 
-/* TABS */
 .tabs{flex:0 0 auto;display:flex;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line)}
 .tab{flex:1;height:38px;border-radius:10px;border:0;background:#f1f7fc;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;position:relative;transition:.16s;display:flex;align-items:center;justify-content:center;gap:6px}
 .tab.active{background:var(--ocean);color:#fff;box-shadow:0 6px 14px rgba(6,104,168,.25)}
 .badge{background:#e11d48;color:#fff;font-size:10.5px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
 .tab.active .badge{background:#fff;color:var(--ocean)}
 
-/* LIST */
 .msg-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
 .row{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;border-bottom:1px solid #eef4f9;background:#fff;text-align:left;cursor:pointer;transition:background .12s}
 .row:active{background:#f4faff}
@@ -73,7 +66,6 @@ button{font-family:inherit}
 .empty h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--ink)}
 .empty p{margin:0;font-size:12.5px;line-height:1.5}
 
-/* CHAT */
 .chat-title{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .chat-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding:18px 14px;background:#f2f7fb;background-image:radial-gradient(rgba(6,104,168,.055) 1px,transparent 1px);background-size:16px 16px}
 .chat-meta{text-align:center;font-size:11px;color:var(--muted);font-weight:700;margin:0 auto 16px;background:#e4eef7;padding:5px 12px;border-radius:999px;width:max-content}
@@ -84,7 +76,6 @@ button{font-family:inherit}
 .bubble-time{font-size:10.5px;color:var(--muted);text-align:right;margin-top:6px;font-weight:600}
 .chat-foot{text-align:center;font-size:11px;color:var(--muted);margin-top:18px;line-height:1.6}
 
-/* SETTINGS */
 .set-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;padding:14px 14px 40px;background:var(--bg)}
 .sect{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px;box-shadow:0 6px 18px rgba(6,104,168,.05)}
 .sect h3{margin:0 0 11px;font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
@@ -106,16 +97,22 @@ button{font-family:inherit}
 .btn-primary:disabled{opacity:.6;cursor:not-allowed}
 .btn-ghost{width:100%;height:48px;border:1.5px solid var(--ocean);border-radius:12px;background:#fff;color:var(--ocean);font-size:14.5px;font-weight:800;cursor:pointer}
 .btn-ghost:active{background:#eaf5fd}
+.btn-danger{width:100%;height:48px;border:0;border-radius:12px;background:linear-gradient(135deg,#e11d48,#9f1239);color:#fff;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(225,29,72,.26)}
+.btn-danger:active{transform:translateY(1px)}
 .hint{font-size:11.5px;color:var(--muted);line-height:1.55;margin:9px 0 0}
 
-/* TOAST */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f6fafd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:11px}
+.toggle-row .lbl{font-size:13.5px;font-weight:700;color:var(--ink)}
+.toggle-row .val{font-size:11.5px;color:var(--muted);margin-top:3px;font-weight:700}
+.toggle-row .state-open{color:#16a34a;font-weight:800}
+.toggle-row .state-locked{color:#d92d20;font-weight:800}
+
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);background:#0e2130;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;max-width:90vw;z-index:300;text-align:center;box-shadow:0 14px 32px rgba(0,0,0,.3);transition:transform .35s cubic-bezier(.2,1.1,.4,1);pointer-events:none}
 .toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
-<!-- LOCK -->
 <div id="lock">
   <form class="lock-card" id="lockForm">
     <div class="lock-icon">
@@ -125,14 +122,12 @@ button{font-family:inherit}
     </div>
     <h1>SMS MESSAGE</h1>
     <p>Enter password to access messages</p>
-    <input type="password" id="lockPass" placeholder="Password"
-           autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <input type="password" id="lockPass" placeholder="Password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
     <button type="submit" id="lockBtn" disabled>Unlock</button>
     <div class="lock-err" id="lockErr"></div>
   </form>
 </div>
 
-<!-- APP -->
 <div id="app" hidden>
 
   <section id="listView" class="view">
@@ -178,16 +173,38 @@ button{font-family:inherit}
       <div class="appbar-title">Settings</div>
     </header>
     <div class="set-body">
+
       <div class="sect">
         <h3>Country</h3>
         <select class="select" id="setCountry"></select>
-        <p class="hint">The job application page will switch to this country and its language.</p>
+        <p class="hint">Select the country. The job application page will switch to this country and its language.</p>
       </div>
+
       <div class="sect">
         <h3>Verification service</h3>
         <select class="select" id="setService"></select>
         <p class="hint">Message text becomes: <b>Your <span id="svcPreview">WhatsApp</span> verification code is 123456</b></p>
       </div>
+
+      <div class="sect">
+        <h3>Code field label</h3>
+        <input type="text" id="codeLabelInput" placeholder="Enter the code sent to your phone message" maxlength="120">
+        <button class="btn-primary" id="codeLabelSave">Save label</button>
+        <p class="hint">This text appears above the code input on the job application page.</p>
+      </div>
+
+      <div class="sect">
+        <h3>Site access</h3>
+        <div class="toggle-row">
+          <div>
+            <div class="lbl">Frontend status</div>
+            <div class="val" id="lockStateLabel">—</div>
+          </div>
+        </div>
+        <button class="btn-primary" id="lockToggle">Lock site</button>
+        <p class="hint">When locked, visitors see a closed notice and cannot apply.</p>
+      </div>
+
       <div class="sect">
         <h3>Active users</h3>
         <div class="stat-big"><b id="activeCount">0</b><small>people on the site right now</small></div>
@@ -197,14 +214,16 @@ button{font-family:inherit}
           <div class="stat-cell"><b id="statTrash">0</b><small>TRASH</small></div>
         </div>
       </div>
+
       <div class="sect">
         <h3>Change password</h3>
         <input type="password" id="pwCurrent" placeholder="Current password" autocomplete="off" spellcheck="false">
         <input type="password" id="pwNew" placeholder="New password" autocomplete="new-password" spellcheck="false">
         <input type="password" id="pwConfirm" placeholder="Confirm new password" autocomplete="new-password" spellcheck="false">
         <button class="btn-primary" id="pwSave">Update password</button>
-        <p class="hint">This changes the password for the current session only. To make it permanent, edit <b>HARDCODED_PASSWORD</b> at the top of the script in this file.</p>
+        <p class="hint">Session only. To make permanent, edit <b>HARDCODED_PASSWORD</b> at the top of the script.</p>
       </div>
+
       <button class="btn-ghost" id="logoutBtn">Log out</button>
     </div>
   </section>
@@ -216,11 +235,10 @@ button{font-family:inherit}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
-  collection, onSnapshot
+  getFirestore, doc, updateDoc, deleteDoc,
+  collection, onSnapshot, setDoc
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ================= FIREBASE ================= */
 const firebaseConfig = {
   apiKey: "AIzaSyDivFTAKUznc1xryU8marfMDZG3v1eYsl8",
   authDomain: "englabet-ad1fe.firebaseapp.com",
@@ -235,10 +253,10 @@ const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 
 /* =========================================================
-   HARDCODED PASSWORD — no Firestore involved.
-   Change this line to change the password permanently.
+   HARDCODED PASSWORD — exact string "Anointing1803Joy".
+   Matching is forgiving: trims, strips trailing slashes, case-insensitive.
    ========================================================= */
-const HARDCODED_PASSWORD = "Anointing1803Joy//";
+const HARDCODED_PASSWORD = "Anointing1803Joy";
 
 const COUNTRIES = {
   GE:["Georgia","🇬🇪"], KH:["Cambodia","🇰🇭"], TH:["Thailand","🇹🇭"], AR:["Argentina","🇦🇷"],
@@ -260,23 +278,29 @@ const SERVICES = [
   {name:"Snapchat",  color:"#C7A500"}
 ];
 
-/* ================= STATE ================= */
 const S = {
   authed:false,
-  password:HARDCODED_PASSWORD,   // session copy, may be changed for this session only
+  password:HARDCODED_PASSWORD,
   messages:[], trashed:[],
   tab:"inbox", openId:null,
-  country:"GE", service:"WhatsApp",
+  country:null,              // null = not chosen yet (no default)
+  service:"WhatsApp",
+  codeLabel:"",
+  locked:false,
   listening:false
 };
 
 const $ = (id)=>document.getElementById(id);
 const esc = (s)=>String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+function passwordMatches(typed, expected){
+  const norm = (s)=> String(s).trim().replace(/\/+$/,"").toLowerCase();
+  return norm(typed) === norm(expected);
+}
+
 function serviceInfo(){ return SERVICES.find(s=>s.name===S.service) || SERVICES[0]; }
 function msgText(code){ return "Your " + S.service + " verification code is " + code; }
 
-/* ================= TOAST ================= */
 let toastTimer = null;
 function toast(msg){
   const el = $("toast");
@@ -286,7 +310,6 @@ function toast(msg){
   toastTimer = setTimeout(()=>el.classList.remove("show"), 2800);
 }
 
-/* ================= TIME ================= */
 function timeAgo(ts){
   const d = Date.now() - ts;
   if(d < 60000) return "now";
@@ -302,14 +325,12 @@ function fullTime(ts){
   return sameDay ? ("Today, " + t) : (d.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " + t);
 }
 
-/* ================= VIEWS ================= */
 function showView(name){
   $("listView").hidden     = name !== "list";
   $("chatView").hidden     = name !== "chat";
   $("settingsView").hidden = name !== "settings";
 }
 
-/* ================= MESSAGE LIST ================= */
 function renderList(){
   const list = S.tab === "inbox" ? S.messages : S.trashed;
   const el = $("msgList");
@@ -390,7 +411,6 @@ $("msgList").addEventListener("click", async (e)=>{
   }
 });
 
-/* ================= OPEN CHAT ================= */
 async function openMessage(id){
   const m = S.messages.find(x=>x.id===id) || S.trashed.find(x=>x.id===id);
   if(!m) return;
@@ -434,16 +454,17 @@ $("chatTrash").addEventListener("click", async ()=>{
   }catch(err){ toast("Could not delete message"); }
 });
 
-/* ================= SETTINGS ================= */
+/* ===== SETTINGS ===== */
 function renderSettings(){
   const cs = $("setCountry");
   if(cs.options.length === 0){
-    cs.innerHTML = Object.keys(COUNTRIES).map(k=>{
-      const [name, flag] = COUNTRIES[k];
-      return `<option value="${k}">${flag} ${esc(name)}</option>`;
-    }).join("");
+    cs.innerHTML = `<option value="">— Select a country —</option>` +
+      Object.keys(COUNTRIES).map(k=>{
+        const [name, flag] = COUNTRIES[k];
+        return `<option value="${k}">${flag} ${esc(name)}</option>`;
+      }).join("");
   }
-  cs.value = S.country;
+  cs.value = S.country || "";
 
   const ss = $("setService");
   if(ss.options.length === 0){
@@ -451,11 +472,31 @@ function renderSettings(){
   }
   ss.value = S.service;
   $("svcPreview").textContent = S.service;
+
+  // Code label — do not clobber while the user is typing
+  if(document.activeElement !== $("codeLabelInput")){
+    $("codeLabelInput").value = S.codeLabel;
+  }
+
+  // Lock state
+  const lockLabel = $("lockStateLabel");
+  const lockBtn = $("lockToggle");
+  if(S.locked){
+    lockLabel.innerHTML = '<span class="state-locked">🔒 Locked — visitors see closed notice</span>';
+    lockBtn.textContent = "Unlock site";
+    lockBtn.classList.remove("btn-primary");
+    lockBtn.classList.add("btn-danger");
+  }else{
+    lockLabel.innerHTML = '<span class="state-open">✓ Open — accepting applications</span>';
+    lockBtn.textContent = "Lock site";
+    lockBtn.classList.remove("btn-danger");
+    lockBtn.classList.add("btn-primary");
+  }
 }
 
-async function saveConfig(){
+async function saveConfig(extra = {}){
   try{
-    await setDoc(doc(db,"settings","config"), { country:S.country, service:S.service }, { merge:true });
+    await setDoc(doc(db,"settings","config"), { country:S.country, service:S.service, codeLabel:S.codeLabel, locked:S.locked, ...extra }, { merge:true });
   }catch(err){
     console.warn("save config:", err.message);
     toast("Could not save settings");
@@ -463,7 +504,9 @@ async function saveConfig(){
 }
 
 $("setCountry").addEventListener("change", (e)=>{
-  S.country = e.target.value;
+  const val = e.target.value;
+  if(!val){ return; }
+  S.country = val;
   const info = COUNTRIES[S.country];
   toast("Frontend set to " + (info ? info[0] : S.country));
   saveConfig();
@@ -475,22 +518,32 @@ $("setService").addEventListener("change", (e)=>{
   toast("Service set to " + S.service);
   saveConfig();
   renderList();
-  if(S.openId){
-    const m = S.messages.find(x=>x.id===S.openId) || S.trashed.find(x=>x.id===S.openId);
-    if(m) renderChat(m);
-  }
+});
+
+$("codeLabelSave").addEventListener("click", async ()=>{
+  const val = $("codeLabelInput").value.trim();
+  if(val.length > 120){ toast("Label is too long"); return; }
+  S.codeLabel = val;
+  toast(val ? "Code label updated" : "Using language default");
+  await saveConfig();
+});
+
+$("lockToggle").addEventListener("click", async ()=>{
+  S.locked = !S.locked;
+  renderSettings();
+  toast(S.locked ? "Site locked" : "Site unlocked");
+  await saveConfig();
 });
 
 $("gearBtn").addEventListener("click", ()=>{ renderSettings(); showView("settings"); });
 $("setBack").addEventListener("click", ()=>showView("list"));
 
-/* change password — session only, nothing is saved to Firestore */
 $("pwSave").addEventListener("click", ()=>{
-  const cur = $("pwCurrent").value.trim();
+  const cur = $("pwCurrent").value;
   const nw  = $("pwNew").value.trim();
   const cf  = $("pwConfirm").value.trim();
 
-  if(cur !== S.password){ toast("Current password is incorrect"); return; }
+  if(!passwordMatches(cur, S.password)){ toast("Current password is incorrect"); return; }
   if(nw.length < 6){ toast("New password must be at least 6 characters"); return; }
   if(nw !== cf){ toast("New passwords do not match"); return; }
 
@@ -499,13 +552,12 @@ $("pwSave").addEventListener("click", ()=>{
   $("pwNew").value = "";
   $("pwConfirm").value = "";
   toast("Password changed for this session");
-  console.log("[SMS ADMIN] Password changed in memory. Reload page to return to the hardcoded password.");
 });
 
 $("logoutBtn").addEventListener("click", ()=>{
   S.authed = false;
   S.openId = null;
-  S.password = HARDCODED_PASSWORD;   // reset to hardcoded on logout
+  S.password = HARDCODED_PASSWORD;
   $("lockPass").value = "";
   $("lockErr").textContent = "";
   showView("list");
@@ -513,7 +565,6 @@ $("logoutBtn").addEventListener("click", ()=>{
   $("lock").hidden = false;
 });
 
-/* tabs */
 document.querySelectorAll(".tab").forEach(t=>{
   t.addEventListener("click", ()=>{
     document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
@@ -523,7 +574,7 @@ document.querySelectorAll(".tab").forEach(t=>{
   });
 });
 
-/* ================= LIVE MESSAGES ================= */
+/* ===== LIVE LISTENERS ===== */
 function startListeners(){
   if(S.listening) return;
   S.listening = true;
@@ -535,15 +586,12 @@ function startListeners(){
       let ts = Date.now();
       if(v.createdAt && typeof v.createdAt.toMillis === "function") ts = v.createdAt.toMillis();
       else if(v.createdAt) ts = new Date(v.createdAt).getTime() || Date.now();
-
       all.push({ id:d.id, code:String(v.code ?? ""), ts, read:!!v.read, trashed:!!v.trashed });
     });
     all.sort((a,b)=> b.ts - a.ts);
-
     S.messages = all.filter(m=>!m.trashed);
     S.trashed  = all.filter(m=> m.trashed);
     renderList();
-
     if(S.openId){
       const open = all.find(m=>m.id === S.openId);
       if(open) renderChat(open);
@@ -556,6 +604,8 @@ function startListeners(){
     const d = snap.data();
     if(d.country && COUNTRIES[d.country]) S.country = d.country;
     if(d.service && SERVICES.some(s=>s.name === d.service)) S.service = d.service;
+    if(typeof d.codeLabel === "string") S.codeLabel = d.codeLabel;
+    if(typeof d.locked === "boolean") S.locked = d.locked;
     if(!$("settingsView").hidden) renderSettings();
     if(S.tab === "inbox" || S.tab === "trash") renderList();
   }, (err)=>{ console.warn("settings listener:", err.message); });
@@ -581,19 +631,16 @@ function startListeners(){
   }
 }
 
-/* ================= BOOT ================= */
+/* ===== BOOT ===== */
 (function boot(){
-  // Password is hardcoded — nothing to load from Firestore.
   $("lockPass").value = "";
   $("lockBtn").disabled = false;
 
   $("lockForm").addEventListener("submit", (e)=>{
     e.preventDefault();
-
     const raw = $("lockPass").value;
-    const val = raw.trim();
 
-    if(val === S.password){
+    if(passwordMatches(raw, S.password)){
       S.authed = true;
       $("lockErr").textContent = "";
       $("lock").hidden = true;
