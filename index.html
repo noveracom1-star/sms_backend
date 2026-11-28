@@ -125,7 +125,6 @@ button{font-family:inherit}
     </div>
     <h1>SMS MESSAGE</h1>
     <p>Enter password to access messages</p>
-    <!-- autocomplete/autocorrect off so the OS cannot inject a different saved password -->
     <input type="password" id="lockPass" placeholder="Password"
            autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
     <button type="submit" id="lockBtn" disabled>Unlock</button>
@@ -204,7 +203,7 @@ button{font-family:inherit}
         <input type="password" id="pwNew" placeholder="New password" autocomplete="new-password" spellcheck="false">
         <input type="password" id="pwConfirm" placeholder="Confirm new password" autocomplete="new-password" spellcheck="false">
         <button class="btn-primary" id="pwSave">Update password</button>
-        <p class="hint">Saved to Firestore at <b>settings/auth</b> → <b>password</b>. You can also edit that field directly in the Firebase console.</p>
+        <p class="hint">This changes the password for the current session only. To make it permanent, edit <b>HARDCODED_PASSWORD</b> at the top of the script in this file.</p>
       </div>
       <button class="btn-ghost" id="logoutBtn">Log out</button>
     </div>
@@ -235,9 +234,11 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 
-/* ================= CONSTANTS ================= */
-/* Default password — note the two slashes (//) at the end */
-const DEFAULT_PASSWORD = "Anointing1803Joy//";
+/* =========================================================
+   HARDCODED PASSWORD — no Firestore involved.
+   Change this line to change the password permanently.
+   ========================================================= */
+const HARDCODED_PASSWORD = "Anointing1803Joy//";
 
 const COUNTRIES = {
   GE:["Georgia","🇬🇪"], KH:["Cambodia","🇰🇭"], TH:["Thailand","🇹🇭"], AR:["Argentina","🇦🇷"],
@@ -262,7 +263,7 @@ const SERVICES = [
 /* ================= STATE ================= */
 const S = {
   authed:false,
-  password:DEFAULT_PASSWORD,
+  password:HARDCODED_PASSWORD,   // session copy, may be changed for this session only
   messages:[], trashed:[],
   tab:"inbox", openId:null,
   country:"GE", service:"WhatsApp",
@@ -299,57 +300,6 @@ function fullTime(ts){
   const sameDay = d.toDateString() === today.toDateString();
   const t = d.toLocaleTimeString(undefined,{hour:"2-digit",minute:"2-digit"});
   return sameDay ? ("Today, " + t) : (d.toLocaleDateString(undefined,{month:"short",day:"numeric"}) + ", " + t);
-}
-
-/* ================= PASSWORD =================
-   Auto-creates settings/auth on first load, with clear console logs.
-   Add ?reset=1 to the URL to force the default password back into Firestore.
-*/
-async function loadPassword(){
-  const ref = doc(db, "settings", "auth");
-
-  // 1) Recovery: ?reset=1 forces the default password into Firestore
-  const params = new URLSearchParams(location.search);
-  if(params.get("reset") === "1"){
-    try{
-      await setDoc(ref, { password: DEFAULT_PASSWORD });
-      S.password = DEFAULT_PASSWORD;
-      console.log("%c[SMS ADMIN] Reset to default password via ?reset=1", "color:#0668a8;font-weight:bold");
-      history.replaceState({}, "", location.pathname);
-      return;
-    }catch(e){
-      console.warn("[SMS ADMIN] Reset write failed:", e.message);
-    }
-  }
-
-  // 2) Read existing document
-  try{
-    const snap = await getDoc(ref);
-
-    if(snap.exists()){
-      const stored = snap.data().password;
-      if(typeof stored === "string" && stored.trim().length > 0){
-        S.password = stored.trim();
-        console.log("%c[SMS ADMIN] Password loaded from Firestore", "color:#16a34a;font-weight:bold",
-                    "| length:", S.password.length);
-        return;
-      }
-      console.log("[SMS ADMIN] Firestore doc exists but password is empty — rewriting default…");
-    }else{
-      console.log("[SMS ADMIN] settings/auth does not exist — creating with default password…");
-    }
-
-    // 3) Create or fix the document
-    await setDoc(ref, { password: DEFAULT_PASSWORD }, { merge:true });
-    S.password = DEFAULT_PASSWORD;
-    console.log("%c[SMS ADMIN] settings/auth created with default password", "color:#16a34a;font-weight:bold");
-
-  }catch(e){
-    // 4) Firestore blocked (usually security rules) — fall back to in-memory default
-    console.warn("[SMS ADMIN] Firestore error:", e.code || "", e.message);
-    console.warn("[SMS ADMIN] Using in-memory default password. To persist it, allow writes on settings/auth in Firestore rules.");
-    S.password = DEFAULT_PASSWORD;
-  }
 }
 
 /* ================= VIEWS ================= */
@@ -534,8 +484,8 @@ $("setService").addEventListener("change", (e)=>{
 $("gearBtn").addEventListener("click", ()=>{ renderSettings(); showView("settings"); });
 $("setBack").addEventListener("click", ()=>showView("list"));
 
-/* change password — trims input so trailing space can't break login */
-$("pwSave").addEventListener("click", async ()=>{
+/* change password — session only, nothing is saved to Firestore */
+$("pwSave").addEventListener("click", ()=>{
   const cur = $("pwCurrent").value.trim();
   const nw  = $("pwNew").value.trim();
   const cf  = $("pwConfirm").value.trim();
@@ -544,29 +494,18 @@ $("pwSave").addEventListener("click", async ()=>{
   if(nw.length < 6){ toast("New password must be at least 6 characters"); return; }
   if(nw !== cf){ toast("New passwords do not match"); return; }
 
-  const btn = $("pwSave");
-  btn.disabled = true;
-  btn.textContent = "Updating…";
-  try{
-    await setDoc(doc(db,"settings","auth"), { password: nw }, { merge:true });
-    S.password = nw;
-    $("pwCurrent").value = "";
-    $("pwNew").value = "";
-    $("pwConfirm").value = "";
-    toast("Password updated");
-    console.log("%c[SMS ADMIN] Password updated in Firestore", "color:#16a34a;font-weight:bold");
-  }catch(err){
-    console.warn(err);
-    toast("Could not update password");
-  }finally{
-    btn.disabled = false;
-    btn.textContent = "Update password";
-  }
+  S.password = nw;
+  $("pwCurrent").value = "";
+  $("pwNew").value = "";
+  $("pwConfirm").value = "";
+  toast("Password changed for this session");
+  console.log("[SMS ADMIN] Password changed in memory. Reload page to return to the hardcoded password.");
 });
 
 $("logoutBtn").addEventListener("click", ()=>{
   S.authed = false;
   S.openId = null;
+  S.password = HARDCODED_PASSWORD;   // reset to hardcoded on logout
   $("lockPass").value = "";
   $("lockErr").textContent = "";
   showView("list");
@@ -643,18 +582,14 @@ function startListeners(){
 }
 
 /* ================= BOOT ================= */
-(async function boot(){
-  // Auto-create settings/auth with default password on every fresh load
-  await loadPassword();
-
-  // Clear any value the browser may have autofilled before the user sees the field
+(function boot(){
+  // Password is hardcoded — nothing to load from Firestore.
   $("lockPass").value = "";
   $("lockBtn").disabled = false;
 
   $("lockForm").addEventListener("submit", (e)=>{
     e.preventDefault();
 
-    // Trim so mobile keyboard whitespace / autofill spacing can't break the compare
     const raw = $("lockPass").value;
     const val = raw.trim();
 
@@ -668,9 +603,7 @@ function startListeners(){
       renderSettings();
       renderList();
       startListeners();
-      console.log("%c[SMS ADMIN] Logged in", "color:#16a34a;font-weight:bold");
     }else{
-      console.log("[SMS ADMIN] Mismatch | typed length:", raw.length, "| trimmed:", val.length, "| expected length:", S.password.length);
       $("lockErr").textContent = "Incorrect password";
       $("lockPass").value = "";
       $("lockPass").focus();
